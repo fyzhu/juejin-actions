@@ -1,0 +1,11 @@
+name: keepalive
+on:
+  schedule: [{cron: '0 3 * * 1'}]   # 每周一
+  workflow_dispatch:
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: gautamkrishnar/keepalive-workflow@v2
+        with:
+          gh_token: ${{ secrets.GH_TOKEN }}   # 需要 repo 权限的 PAT
